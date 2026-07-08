@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yandex Pet Day 2025</title>
+    <style>
+        /* Современный минималистичный дизайн */
+        :root {
+            --bg-color: #ffffff;
+            --text-main: #1d1d1f;
+            --text-secondary: #86868b;
+            --accent-blue: #0066cc;
+            --accent-purple: #5e5ce6;
+            --surface-color: #f5f5f7;
+            --border-radius: 16px;
+            --font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Кнопки */
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            color: #fff;
+            padding: 14px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+            transform: scale(0.98);
+        }
+
+        .btn-secondary {
+            background: var(--surface-color);
+            color: var(--text-main);
+        }
+
+        /* Навигация */
+        header {
+            padding: 24px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        /* Главный экран */
+        .hero {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+        }
+
+        .hero p.subtitle {
+            font-size: 20px;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 32px auto;
+        }
+
+        .meta-info {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            background: var(--surface-color);
+            padding: 12px 20px;
+            border-radius: var(--border-radius);
+            font-weight: 500;
+        }
+
+        /* Секции */
+        section {
+            padding: 80px 0;
+        }
+
+        h2 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            letter-spacing: -0.5px;
+        }
+
+        /* Карточки */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--surface-color);
+            padding: 32px;
+            border-radius: var(--border-radius);
+        }
+
+        .card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: var(--text-secondary);
+            font-size: 15px;
+        }
+
+        /* Расписание */
+        .program-item {
+            display: flex;
+            padding: 24px 0;
+            border-bottom: 1px solid #e5e5ea;
+            gap: 24px;
+        }
+
+        .program-item:last-child {
+            border-bottom: none;
+        }
+
+        .program-time {
+            font-weight: 600;
+            color: var(--accent-blue);
+            min-width: 120px;
+        }
+
+        .program-content h4 {
+            font-size: 18px;
+            margin-bottom: 4px;
+        }
+
+        .program-content p {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        /* Формы */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 16px;
+            border: 1px solid #d2d2d7;
+            border-radius: 12px;
+            font-size: 16px;
+            font-family: inherit;
+            background: #fff;
+            transition: border-color 0.2s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+        }
+
+        .hint {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-top: 8px;
+            display: none;
+        }
+
+        /* Аккордеон FAQ */
+        details {
+            background: var(--surface-color);
+            border-radius: var(--border-radius);
+            margin-bottom: 16px;
+            overflow: hidden;
+        }
+
+        summary {
+            padding: 20px 24px;
+            font-weight: 600;
+            cursor: pointer;
+            list-style: none;
+            position: relative;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        details[open] summary {
+            border-bottom: 1px solid #e5e5ea;
+        }
+
+        details p {
+            padding: 20px 24px;
+            color: var(--text-secondary);
+        }
+
+        /* Модальное окно */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #fff;
+            padding: 40px;
+            border-radius: 24px;
+            width: 100%;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-secondary);
+        }
+
+        /* Футер */
+        footer {
+            padding: 40px 0;
+            border-top: 1px solid #e5e5ea;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        footer a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        /* Мобильный адаптив (360px) */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 40px; }
+            .meta-info { flex-direction: column; gap: 12px; }
+            .program-item { flex-direction: column; gap: 8px; }
+            .program-time { min-width: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="logo">Yandex Pet Day</div>
+            <a href="#register" class="btn">Участвовать</a>
+        </header>
+
+        <section class="hero">
+            <h1>Конференция по digital-продуктам<br>в сфере зообизнеса</h1>
+            <p class="subtitle">Конференция для разработчиков, дизайнеров и проджектов, которые делают продукты для владельцев домашних животных и их питомцев.</p>
+            
+            <div class="meta-info">
+                <div class="meta-item">🗓 20 июня 2025</div>
+                <div class="meta-item">⏰ 11:00</div>
+                <div class="meta-item">📍 Офлайн (Москва) и Онлайн</div>
+            </div>
+
+            <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto 40px auto;">
+                Разбираем кейсы: как зооморфизм в интерфейсах повышает удержание, почему ИИ-диагностика питомцев — новый рынок, и как монетизировать аудиторию, которая готова платить за здоровье и комфорт своих животных.
+            </p>
+
+            <a href="#register" class="btn">Зарегистрироваться</a>
+        </section>
+
+        <section>
+            <h2>Вы сможете:</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Выбрать удобный формат участия</h3>
+                    <p>Прийти лично или подключиться к онлайн-трансляции из любой точки мира.</p>
+                </div>
+                <div class="card">
+                    <h3>Завязать новые полезные знакомства</h3>
+                    <p>На конференции соберутся ключевые представители pet-индустрии, владельцы digital-продуктов, топ-менеджеры и инвесторы.</p>
+                </div>
+                <div class="card">
+                    <h3>Узнать о трендах и реальных кейсах</h3>
+                    <p>Ведущие эксперты рынка на реальных примерах покажут, как внедрение ИИ и новые форматы монетизации приносят рост выручки.</p>
+                </div>
+                <div class="card">
+                    <h3>Получить практические инструменты</h3>
+                    <p>Вы унесёте с собой готовые механики, которые сможете применить в своём продукте.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Спикеры</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Андрей Соколов</h3>
+                    <p>Head of Product Design, Яндекс<br>Ведущий конференции</p>
+                </div>
+                <div class="card">
+                    <h3>Мария Подольская</h3>
+                    <p>Head of AI, Лаборатория инноваций</p>
+                </div>
+                <div class="card">
+                    <h3>Павел Сидоров</h3>
+                    <p>CEO, маркетплейс зоотоваров «Зоо-Маркет»</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Программа</h2>
+            <div style="background: var(--surface-color); border-radius: var(--border-radius); padding: 32px;">
+                <div class="program-item">
+                    <div class="program-time">10:00 - 10:30</div>
+                    <div class="program-content">
+                        <h4>Приветственный кофе и Нетворкинг</h4>
+                        <p>С участниками и партнерами (только офлайн)</p>
+                    </div>
+                </div>
+                <div class="program-item">
+                    <div class="program-time">11:00 - 11:30</div>
+                    <div class="program-content">
+                        <h4>Вводное слово</h4>
+                    </div>
+                </div>
+                <div class="program-item">
+                    <div class="program-time">11:30 - 12:10</div>
+                    <div class="program-content">
+                        <h4>«Компьютерное зрение в ветеринарии»</h4>
+                        <p>Андрей Соколов, Head of Product Design, Яндекс</p>
+                    </div>
+                </div>
+                <div class="program-item">
+                    <div class="program-time">12:10 - 12:50</div>
+                    <div class="program-content">
+                        <h4>«Зооморфизм как драйвер лояльности»</h4>
+                        <p>Мария Подольская, Head of AI, Лаборатория инноваций</p>
+                    </div>
+                </div>
+                <div class="program-item">
+                    <div class="program-time">12:50 - 13:10</div>
+                    <div class="program-content">
+                        <h4>Перерыв</h4>
+                    </div>
+                </div>
+                <div class="program-item">
+                    <div class="program-time">13:10 - 13:40</div>
+                    <div class="program-content">
+                        <h4>«От стартапа до маркетплейса №1: ошибки и победы»</h4>
+                        <p>Павел Сидоров, CEO, «Зоо-Маркет»</p>
+                    </div>
+                </div>
+                <div class="program-item">
+                    <div class="program-time">13:40 - 15:00</div>
+                    <div class="program-content">
+                        <h4>Дискуссия «Инвестиции в Pet-технологии: пузырь или новая нефть?»</h4>
+                    </div>
+                </div>
+                <div class="program-item">
+                    <div class="program-time">15:00 - 16:30</div>
+                    <div class="program-content">
+                        <h4>Нетворкинг</h4>
+                        <p>Встречаемся в ивент-пространстве «Академия», Москва, Ленинградский проспект 36.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="register" style="max-width: 600px; margin: 0 auto;">
+            <h2 style="text-align: center;">Присоединяйтесь!</h2>
+            <form onsubmit="event.preventDefault(); alert('Форма отправлена!');">
+                <div class="form-group">
+                    <input type="text" placeholder="Имя" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Почта" required>
+                </div>
+                <div class="form-group">
+                    <select id="formatSelect" required onchange="updateHint()">
+                        <option value="" disabled selected>Выберите формат участия</option>
+                        <option value="offline">Офлайн</option>
+                        <option value="online">Онлайн</option>
+                    </select>
+                    <div id="hint-offline" class="hint">Количество мест ограничено.</div>
+                    <div id="hint-online" class="hint">Пришлем ссылку на трансляцию на почту за час до начала.</div>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Зарегистрироваться</button>
+            </form>
+        </section>
+
+        <section>
+            <h2>Вопрос-ответ</h2>
+            
+            <details>
+                <summary>Кому точно стоит прийти на конференцию?</summary>
+                <p>Владельцам и сотрудникам digital-продуктов в сфере зообизнеса, маркетплейсы, ветклиники, приложения для груминга, зоомагазины, агрегаторы. А также маркетологам, продактам, дизайнерам и разработчикам, которые хотят зайти в этот быстрорастущий рынок или масштабировать свои проекты.</p>
+            </details>
+            
+            <details>
+                <summary>Я могу прийти с питомцем?</summary>
+                <p>Да, если выбираете офлайн-формат! Мы организуем специальную зону для животных с водой, мисками и необходимыми принадлежностями. Но убедительная просьба: убедитесь, что питомец социализирован и комфортно чувствует себя в обществе людей и других животных. О наличии питомца нужно предупредить заранее при регистрации.</p>
+            </details>
+
+            <details>
+                <summary>Будет ли запись докладов для онлайн-участников?</summary>
+                <p>Обязательно. Все зарегистрированные участники (и офлайн, и онлайн) получат доступ к видеозаписям, презентациям спикеров и текстовым расшифровкам в течение 3 дней после конференции. Доступ остается у вас навсегда.</p>
+            </details>
+
+            <details>
+                <summary>Я из другого города. Есть ли смысл ехать в Москву или достаточно онлайн?</summary>
+                <p>Зависит от ваших целей. Если вам нужны исключительно знания и контент — онлайн-формата достаточно. Если вы ищете партнёров, инвесторов, хотите «вживую» пообщаться с лидерами рынка и почувствовать комьюнити — приезжайте. Офлайн-участников ждёт закрытый бизнес-завтрак и неформальное общение после основной программы.</p>
+            </details>
+
+            <details>
+                <summary>Будут ли сертификаты или другие документы об участии?</summary>
+                <p>Да, все участники (онлайн и офлайн) получают именной сертификат участника конференции.</p>
+            </details>
+
+            <div style="text-align: center; margin-top: 40px;">
+                <button class="btn btn-secondary" onclick="openModal()">Остались вопросы?</button>
+            </div>
+        </section>
+
+        <footer>
+            <span>Yandex Pet Day, 2025</span>
+            <a href="#">Политика конфиденциальности</a>
+        </footer>
+    </div>
+
+    <div class="modal" id="questionModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal()">×</button>
+            <h3 style="margin-bottom: 24px; font-size: 24px;">Задать вопрос</h3>
+            <form onsubmit="event.preventDefault(); closeModal(); alert('Вопрос отправлен!');">
+                <div class="form-group">
+                    <input type="text" placeholder="Имя" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Почта" required>
+                </div>
+                <div class="form-group">
+                    <textarea placeholder="Опишите ваш вопрос" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Отправить</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Логика подсказок в форме
+        function updateHint() {
+            const select = document.getElementById('formatSelect');
+            const hintOffline = document.getElementById('hint-offline');
+            const hintOnline = document.getElementById('hint-online');
+            
+            hintOffline.style.display = 'none';
+            hintOnline.style.display = 'none';
+
+            if (select.value === 'offline') {
+                hintOffline.style.display = 'block';
+            } else if (select.value === 'online') {
+                hintOnline.style.display = 'block';
+            }
+        }
+
+        // Логика модального окна
+        function openModal() {
+            document.getElementById('questionModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('questionModal').classList.remove('active');
+        }
+
+        // Закрытие модального окна по клику вне его области
+        window.onclick = function(event) {
+            const modal = document.getElementById('questionModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
